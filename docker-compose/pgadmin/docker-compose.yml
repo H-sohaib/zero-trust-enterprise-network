@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    restart: unless-stopped
+    networks:
+      - internal-net
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: Password@123
+      PGADMIN_CONFIG_DEBUG: "True"
+    volumes:
+      - ./pgadmin:/var/lib/pgadmin
+      - ./config_local.py:/pgadmin4/config_local.py
+    ports:  # ✅ FIXED: Use ports instead of expose
+      - "4180:80"  # ✅ Host port 4180 maps to container port 80
+
+volumes:
+  pgadmin_data:
+
+networks:
+  internal-net:
+    external: true

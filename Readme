@@ -1,0 +1,20 @@
+keycloak-config/
+│
+├── user-federation/
+│   ├── ldap-ad.cfg          # LDAP/AD configuration
+│   └── ldap-mappers.cfg     # LDAP mappers
+│
+├── groups/
+│   ├── groups.cfg           # Group definitions
+│   └── group-mappers.cfg    # If group mappers exist
+│
+├── realm-settings.cfg       # General realm settings
+│
+├── clients/
+│   ├── client1.cfg          # Client 1 settings
+│   ├── client2.cfg          # Client 2 settings
+│   └── client-mappers/      # Mappers per client
+│       ├── client1-mappers.cfg
+│       └── client2-mappers.cfg
+│
+└── README.md                # Optional description / documentation
